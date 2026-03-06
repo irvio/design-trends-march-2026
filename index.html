@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Trends - March 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Unbounded:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #0e0d0b; --paper: #f5f0e8; --accent: #c8401a; --muted: #8c7b68; --warm: #e8dfc8; --grid: rgba(14,13,11,0.07); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: 'DM Mono', monospace; overflow-x: hidden; cursor: crosshair; }
+  .page-grid { position: fixed; inset: 0; background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; z-index: 0; }
+  header { position: relative; z-index: 10; padding: 48px 56px 0; border-bottom: 2px solid var(--ink); }
+  .header-meta { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 32px; }
+  .issue-label { font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); line-height: 1.4; }
+  .date-stamp { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-align: right; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(64px, 10vw, 128px); font-weight: 900; line-height: 0.88; letter-spacing: -0.03em; color: var(--ink); margin-bottom: -8px; position: relative; }
+  .hero-title .italic-word { font-style: italic; color: var(--accent); }
+  .hero-kicker { display: flex; align-items: center; gap: 20px; padding: 20px 0 28px; border-top: 1px solid var(--ink); margin-top: 24px; }
+  .hero-kicker p { font-size: 11px; letter-spacing: 0.06em; color: var(--muted); max-width: 460px; line-height: 1.8; font-style: italic; }
+  .hero-kicker .dot-divider { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; flex-shrink: 0; }
+  main { position: relative; z-index: 10; padding: 0 56px; }
+  .trends-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; border-left: 2px solid var(--ink); margin-top: 0; }
+  .trend-card { border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 36px 32px 40px; position: relative; overflow: hidden; transition: background 0.3s ease; }
+  .trend-card:hover { background: var(--warm); }
+  .trend-card::before { content: attr(data-num); font-family: 'Unbounded', sans-serif; font-size: 100px; font-weight: 900; color: var(--ink); opacity: 0.04; position: absolute; bottom: -10px; right: 16px; line-height: 1; pointer-events: none; }
+  .trend-tag { display: inline-block; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); padding: 3px 8px; margin-bottom: 18px; }
+  .trend-title { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; line-height: 1.15; margin-bottom: 14px; letter-spacing: -0.01em; }
+  .trend-title em { font-style: italic; color: var(--accent); }
+  .trend-body { font-size: 11.5px; line-height: 1.9; color: #3a3530; font-weight: 300; }
+  .trend-card.featured { grid-column: span 2; background: var(--ink); color: var(--paper); }
+  .trend-card.featured:hover { background: #1a1916; }
+  .trend-card.featured .trend-title { font-size: 40px; color: var(--paper); }
+  .trend-card.featured .trend-title em { color: #e8a882; }
+  .trend-card.featured .trend-body { color: #c0b8ac; }
+  .trend-card.featured .trend-tag { color: #e8a882; border-color: #e8a882; }
+  .trend-card.featured::before { color: var(--paper); opacity: 0.06; }
+  .pull-quote { margin-top: 24px; padding: 20px 24px; border-left: 3px solid var(--accent); font-family: 'Playfair Display', serif; font-style: italic; font-size: 15px; line-height: 1.7; color: #d4cdc5; background: rgba(255,255,255,0.04); }
+  .color-row { display: grid; grid-template-columns: repeat(5, 1fr); border-left: 2px solid var(--ink); }
+  .color-swatch { border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+  .swatch-block { height: 100px; }
+  .swatch-info { padding: 14px 16px; }
+  .swatch-name { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .swatch-hex { font-size: 9px; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; }
+  .section-header { display: flex; align-items: baseline; gap: 20px; padding: 28px 0 0; border-bottom: 2px solid var(--ink); margin-bottom: 0; }
+  .section-label { font-family: 'Unbounded', sans-serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); white-space: nowrap; padding-bottom: 16px; }
+  .section-rule { flex: 1; height: 1px; background: var(--muted); opacity: 0.3; margin-bottom: 16px; }
+  .articles-grid { display: grid; grid-template-columns: 1fr 1fr; border-left: 2px solid var(--ink); }
+  .article-card { border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 32px 32px 36px; transition: background 0.25s; text-decoration: none; color: inherit; display: block; }
+  .article-card:hover { background: var(--warm); }
+  .article-source { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .article-headline { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; line-height: 1.25; margin-bottom: 12px; letter-spacing: -0.01em; }
+  .article-desc { font-size: 11px; line-height: 1.85; color: #5a5248; font-weight: 300; }
+  .article-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); text-decoration: none; font-weight: 400; }
+  .article-cta::after { content: 'Read'; font-size: 12px; }
+  footer { position: relative; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 24px 56px; border-top: 2px solid var(--ink); margin-top: 0; }
+  footer p { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+  .footer-logo { font-family: 'Unbounded', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--ink); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .trend-card, .article-card, .color-swatch { animation: fadeUp 0.5s ease both; }
+  @media (max-width: 900px) { header, main, footer { padding-left: 24px; padding-right: 24px; } .trends-grid { grid-template-columns: 1fr; } .trend-card.featured { grid-column: span 1; } .articles-grid { grid-template-columns: 1fr; } .color-row { grid-template-columns: repeat(3, 1fr); } .header-meta { flex-direction: column; gap: 8px; } }
+</style>
+</head>
+<body>
+<div class="page-grid"></div>
+<header>
+  <div class="header-meta">
+    <div class="issue-label">Design Digest<br>Issue No. 03 - 2026</div>
+    <div class="date-stamp">March 2026<br>Monthly Report</div>
+  </div>
+  <h1 class="hero-title">Design<br><span class="italic-word">Trends</span><br>March.</h1>
+  <div class="hero-kicker">
+    <div class="dot-divider"></div>
+    <p>A curated look at the visual movements shaping design this month - from the human imperfection backlash to bold typographic chaos and the quiet revolution of tactile textures.</p>
+  </div>
+</header>
+<main>
+  <div class="section-header"><span class="section-label">This Month's Trends</span><div class="section-rule"></div></div>
+  <div class="trends-grid">
+    <div class="trend-card featured" data-num="01">
+      <span class="trend-tag">Cover Story</span>
+      <h2 class="trend-title">Imperfect <em>by Design</em></h2>
+      <p class="trend-body">The defining creative shift of 2026 is here in full force this March. As AI-generated imagery floods visual markets, designers are deliberately leaning into what machines struggle to replicate: the honest mark of a human hand. Wobbly lines, rough textures, ink bleeds, uneven spacing - these are not accidents anymore. They are the point. Canva's forecast of over 260 million creators confirms it: visual authenticity has become the new creative paradox. The more polished our tools get, the messier our aesthetics become.</p>
+      <div class="pull-quote">"2026 is the Year of Imperfect by Design - a creative rebellion where imagination rules and creators bend AI to their own style."<br><br>- Canva Design Trends 2026</div>
+    </div>
+    <div class="trend-card" data-num="02"><span class="trend-tag">Typography</span><h2 class="trend-title">Type <em>Collage</em></h2><p class="trend-body">Mixing multiple fonts, sizes, and weights in a single composition creates instant visual energy. Oversized sans-serifs, bubbly letterforms, handwritten scripts, and wavy distorted type are all showing up in the same layout. Typography as a mood, not just a message.</p></div>
+    <div class="trend-card" data-num="03"><span class="trend-tag">Texture</span><h2 class="trend-title">Tactile <em>Surfaces</em></h2><p class="trend-body">Puffy, squishy, almost touchable aesthetics. Materials that mimic touch and motion are filling in what our screens cannot deliver. Hyper-realistic objects mixed with playful distortions are giving flat design a third dimension.</p></div>
+    <div class="trend-card" data-num="04"><span class="trend-tag">Motion</span><h2 class="trend-title">Motion as <em>Brand Voice</em></h2><p class="trend-body">Movement is no longer decorative - it's communicative. From subtle micro-interactions to full cinematic transitions, motion design has become a primary branding language in March 2026. Every animation should delight, inform, or direct. Nothing moves without purpose.</p></div>
+    <div class="trend-card" data-num="05"><span class="trend-tag">Layout</span><h2 class="trend-title">Scattered <em>Grids</em></h2><p class="trend-body">Freeform layouts where elements appear randomly placed, but are each intentionally positioned. Users feel they're navigating a visual map rather than a linear page. It's playful, experimental, and invites exploration.</p></div>
+    <div class="trend-card" data-num="06"><span class="trend-tag">Aesthetic</span><h2 class="trend-title">Retro <em>Futurism</em></h2><p class="trend-body">Mid-century Space Age optimism meets chrome textures and sci-fi typography. Searches for 80s-inspired content jumped over 80% in recent months. Nostalgia and next-gen imagination merged into one.</p></div>
+    <div class="trend-card" data-num="07"><span class="trend-tag">Branding</span><h2 class="trend-title">Brand <em>Maximalism</em></h2><p class="trend-body">Chaos packaging is back. Clashing colors, hand-drawn illustrations, collage-style layouts that feel alive and loud. Searches for modern bold fonts are up 65.7%. Minimalism had its moment - 2026 is ready to get messy again, intentionally.</p></div>
+    <div class="trend-card" data-num="08"><span class="trend-tag">Color</span><h2 class="trend-title">Saturation <em>Revival</em></h2><p class="trend-body">After years of quiet luxury beige and muted neutrals, bold and expressive color is back. Vibrant palettes, gradient layering, duotones, and reactive color schemes that adapt to mood or context. Color as a storytelling device.</p></div>
+    <div class="trend-card" data-num="09"><span class="trend-tag">Identity</span><h2 class="trend-title">Local <em>Heritage</em></h2><p class="trend-body">In an increasingly global digital world, localized culture is a differentiator. Patterns and symbols rooted in heritage, documentary-style photography, and typography inspired by regional traditions give brands a sense of place.</p></div>
+  </div>
+  <div class="section-header"><span class="section-label">Colors of the Moment</span><div class="section-rule"></div></div>
+  <div class="color-row">
+    <div class="color-swatch"><div class="swatch-block" style="background:#e8e0d4;"></div><div class="swatch-info"><div class="swatch-name">Cloud Dancer</div><div class="swatch-hex">Pantone 2026 - #E8E0D4</div></div></div>
+    <div class="color-swatch"><div class="swatch-block" style="background:#3b6fa0;"></div><div class="swatch-info"><div class="swatch-name" style="color:#f5f0e8;">Cool Blue</div><div class="swatch-hex" style="color:#a0b8cc;">#3B6FA0</div></div></div>
+    <div class="color-swatch"><div class="swatch-block" style="background:#c8401a;"></div><div class="swatch-info"><div class="swatch-name" style="color:#f5f0e8;">Ember Red</div><div class="swatch-hex" style="color:#e8b8a8;">#C8401A</div></div></div>
+    <div class="color-swatch"><div class="swatch-block" style="background:#2d4a3e;"></div><div class="swatch-info"><div class="swatch-name" style="color:#f5f0e8;">Wilderkind Sage</div><div class="swatch-hex" style="color:#8ab0a0;">#2D4A3E</div></div></div>
+    <div class="color-swatch"><div class="swatch-block" style="background:#1a1610;"></div><div class="swatch-info"><div class="swatch-name" style="color:#f5f0e8;">After Dark</div><div class="swatch-hex" style="color:#6a6058;">#1A1610</div></div></div>
+  </div>
+  <div class="section-header"><span class="section-label">Articles to Read</span><div class="section-rule"></div></div>
+  <div class="articles-grid">
+    <a class="article-card" href="https://www.canva.com/newsroom/news/design-trends-2026/" target="_blank"><div class="article-source">Canva Newsroom</div><div class="article-headline">Imperfect by Design: 10 Trends Defining How We Create in 2026</div><p class="article-desc">Canva's comprehensive forecast built from billions of designs and a global survey of 1,000 creators. From Reality Warp to Prompt Playground, this is where the conversation starts.</p><span class="article-cta">Read the full report</span></a>
+    <a class="article-card" href="https://www.adobe.com/express/learn/blog/design-trends-2026" target="_blank"><div class="article-source">Adobe Express Blog</div><div class="article-headline">Adobe's 2026 Creative Trends Forecast: Human-Centered Design Wins</div><p class="article-desc">Adobe's yearly prediction examines the backlash against hyper-digital aesthetics and pushes toward organic, analog, and emotionally resonant creativity.</p><span class="article-cta">Read the full report</span></a>
+    <a class="article-card" href="https://www.itsnicethat.com/features/forward-thinking-graphic-trends-2026-graphic-design-120126" target="_blank"><div class="article-source">It's Nice That</div><div class="article-headline">The Graphic Trends You'll Want to Bookmark for 2026</div><p class="article-desc">A deep-dive into typography, logo design, print, editorial, and image-making - tracing the rising taste for mixed-media and the analogue revival pushing back on digital burnout.</p><span class="article-cta">Read the article</span></a>
+    <a class="article-card" href="https://www.behance.net/gallery/239027109/Design-Trends-2026" target="_blank"><div class="article-source">Behance</div><div class="article-headline">Design Trends 2026: The Balance Between AI and Human Creativity</div><p class="article-desc">A visual-first breakdown exploring how node-driven AI workflows, motion branding, scattered layouts, and raw imperfection are reshaping the digital design landscape.</p><span class="article-cta">View on Behance</span></a>
+    <a class="article-card" href="https://author.envato.com/hub/graphic-design-trends-2026/" target="_blank"><div class="article-source">Envato Author Hub</div><div class="article-headline">Chaos Packaging, Retro Futurism and the Saturation Revival</div><p class="article-desc">Envato's trend report zooms into commercial design and what's driving real purchasing decisions across branding, packaging, and social media.</p><span class="article-cta">Read the report</span></a>
+    <a class="article-card" href="https://yesimadesigner.com/2026-design-trends-that-actually-matters/" target="_blank"><div class="article-source">Yes I'm a Designer</div><div class="article-headline">2026 Design Trends That Actually Matter</div><p class="article-desc">A practical filtered take on trend reports for working designers. Focuses on 7 trends that translate directly to real client briefs, portfolios, and paying clients.</p><span class="article-cta">Read the article</span></a>
+  </div>
+</main>
+<footer>
+  <p>Compiled March 2026 - Sources: Canva, Adobe, It's Nice That, Behance, Envato, Kittl</p>
+  <div class="footer-logo">DESIGN DIGEST</div>
+  <p>Monthly - Issue 03</p>
+</footer>
+</body>
+</html>
